@@ -463,3 +463,250 @@
 
     border-radius: 10px;
 }
+
+
+/* ============================= */
+/* DISEÑO RESPONSIVE - PUBLICATIONS */
+/* ============================= */
+
+.publications-container {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    box-sizing: border-box;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.feed-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.new-post,
+.post-card,
+.publication-card {
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+}
+
+.publication-content,
+.post-card p {
+    overflow-wrap: anywhere;
+}
+
+/* Barra lateral */
+
+.users-sidebar {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.user-card {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.user-card button {
+    max-width: 100%;
+}
+
+/* Modal */
+
+.modal-overlay {
+    z-index: 1000;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+.post-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.post-modal textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Botón flotante */
+
+.create-post-btn {
+    z-index: 900;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .publications-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 20px 15px;
+    }
+
+    .feed-container {
+        width: 100%;
+        max-width: 700px;
+    }
+
+    .users-sidebar {
+        width: 100%;
+        max-width: 700px;
+        height: 350px;
+    }
+
+    .new-post,
+    .post-card,
+    .publication-card {
+        width: 100%;
+    }
+
+    .post-modal {
+        max-width: 550px;
+        padding: 20px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .posts-container {
+        padding: 15px 10px;
+    }
+
+    .publications-container {
+        min-height: calc(100dvh - 70px);
+        padding: 15px 10px;
+        gap: 20px;
+    }
+
+    .feed-container {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .new-post {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .new-post textarea {
+        min-height: 100px;
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    .post-card {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .post-card h3 {
+        font-size: 16px;
+    }
+
+    .post-card p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .publication-card {
+        padding: 15px;
+    }
+
+    .publication-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .publication-content {
+        min-height: 80px;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .publication-footer {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Usuarios */
+    .users-sidebar {
+        width: 100%;
+        max-width: 100%;
+        height: 300px;
+        padding: 15px;
+    }
+
+    .user-card {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .post-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: 85dvh;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .post-modal textarea {
+        height: 150px;
+        margin: 15px 0;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .post-modal button {
+        padding: 12px 18px;
+    }
+
+    /* Botón de nueva publicación */
+    .create-post-btn {
+        width: 58px;
+        height: 58px;
+        bottom: 20px;
+        right: 15px;
+        font-size: 25px;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 360px) {
+
+    .publications-container {
+        padding: 12px 8px;
+    }
+
+    .publication-card,
+    .post-card {
+        padding: 12px;
+    }
+
+    .users-sidebar {
+        padding: 10px;
+    }
+
+    .post-modal {
+        padding: 14px;
+    }
+
+    .create-post-btn {
+        width: 52px;
+        height: 52px;
+        bottom: 15px;
+        right: 12px;
+    }
+}

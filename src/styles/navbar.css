@@ -87,3 +87,85 @@
 
     margin-left: 20px;
 }
+
+
+/* ===== NAVBAR RESPONSIVE ===== */
+
+.navbar {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 20px;
+    box-sizing: border-box;
+}
+
+.navbar-links {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.navbar-links a {
+    white-space: nowrap;
+}
+
+.booster-info {
+    margin-left: 0;
+}
+
+/* ===== CELULARES ===== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 10px;
+        gap: 12px;
+    }
+
+    .navbar-logo {
+        font-size: 23px;
+        text-align: center;
+    }
+
+    .navbar-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 16px;
+    }
+
+    .navbar-links a {
+        font-size: 13px;
+    }
+
+    .logout-btn-navbar {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .booster-info {
+        font-size: 13px;
+        text-align: center;
+    }
+}
+
+/* ===== CELULARES PEQUEÑOS ===== */
+
+@media (max-width: 360px) {
+
+    .navbar-links {
+        gap: 10px;
+    }
+
+    .navbar-links a {
+        font-size: 12px;
+    }
+}

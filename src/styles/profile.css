@@ -8,10 +8,8 @@
 
     align-items: center;
 
-    background-color:
-        radial-gradient(circle at top,
-        #1a1a2e,
-        #0b0b12);
+    background:
+    radial-gradient(circle at top, #1a1a2e, #0b0b12);
 
     color: white;
 }
@@ -331,3 +329,162 @@
     display: block;
 }
 
+
+/* ===== ADAPTACIÓN PARA CELULARES ===== */
+
+.profile-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 12px;
+    align-items: flex-start;
+    overflow-x: hidden;
+}
+
+.profile-container,
+.profile-container * {
+    box-sizing: border-box;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    padding: 25px;
+}
+
+.profile-header {
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.profile-avatar-card {
+    width: 250px;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.profile-stats {
+    min-width: 0;
+}
+
+.inventory-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.inventory-item,
+.inventory-card {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.inventory-item button {
+    min-width: 0;
+}
+
+.achievements-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.profile-image {
+    max-width: 100%;
+}
+
+/* ===== PANTALLAS PEQUEÑAS ===== */
+
+@media (max-width: 600px) {
+
+    .profile-container {
+        padding: 15px 10px;
+    }
+
+    .profile-card {
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    .profile-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .profile-avatar-card {
+        width: 100%;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .profile-stats {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .avatar-placeholder {
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile-avatar-container svg {
+        width: 140px !important;
+        height: 140px !important;
+    }
+
+    .profile-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .inventory-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .inventory-column {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .inventory-item,
+    .inventory-card {
+        padding: 12px;
+    }
+
+    .inventory-item button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .achievements-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .achievement {
+        height: auto;
+        min-height: 90px;
+    }
+
+    .profile-info {
+        font-size: 16px;
+        gap: 15px;
+    }
+}
+
+/* ===== CELULARES MUY ESTRECHOS ===== */
+
+@media (max-width: 360px) {
+
+    .achievements-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 14px 10px;
+    }
+}

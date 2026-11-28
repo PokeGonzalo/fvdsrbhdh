@@ -204,3 +204,202 @@ background:
 
     background: #555;
 }
+
+
+/* ============================= */
+/* DISEÑO RESPONSIVE - MARKET   */
+/* ============================= */
+
+.market-container {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 30px 15px;
+}
+
+.market-card {
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+/* PLANES */
+
+.plans-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plan-box {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* SECCIONES INFERIORES */
+
+.market-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.market-section {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.shop-row {
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.shop-row button {
+    max-width: 100%;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .market-container {
+        align-items: flex-start;
+        padding: 25px 15px;
+    }
+
+    .market-card {
+        padding: 20px;
+    }
+
+    .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .market-bottom {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .market-section {
+        max-height: 450px;
+    }
+
+    .plan-box {
+        padding: 20px 15px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .market-container {
+        min-height: 100dvh;
+        padding: 15px 10px;
+    }
+
+    .market-card {
+        padding: 15px 10px;
+    }
+
+    .market-title {
+        font-size: 25px;
+    }
+
+    .coins {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .plans-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .plan-box {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .plan-box h3 {
+        font-size: 19px;
+    }
+
+    .plan-price {
+        font-size: 16px;
+    }
+
+    .change-plan-btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .market-bottom {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .market-section {
+        width: 100%;
+        max-height: 350px;
+        padding: 15px;
+    }
+
+    .shop-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .shop-row h3 {
+        font-size: 17px;
+    }
+
+    .shop-row button {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .store-container {
+        gap: 12px;
+    }
+
+    .store-item {
+        padding: 12px;
+    }
+
+    .store-item button {
+        max-width: 100%;
+    }
+
+    .accept-btn {
+        font-size: 16px;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 360px) {
+
+    .market-title {
+        font-size: 22px;
+    }
+
+    .market-card {
+        padding: 10px 5px;
+    }
+
+    .plans-section {
+        padding: 12px;
+    }
+
+    .plan-box {
+        padding: 15px 10px;
+    }
+
+    .market-section {
+        padding: 12px;
+    }
+}

@@ -60,3 +60,100 @@
 
     align-items: center;
 }
+
+
+/* ============================= */
+/* DISEÑO RESPONSIVE - RANKING   */
+/* ============================= */
+
+.ranking-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 15px;
+}
+
+.ranking-card {
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+}
+
+.ranking-item {
+    grid-template-columns: 80px minmax(0, 1fr) 150px;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ranking-item > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .ranking-container {
+        padding: 20px 15px;
+        align-items: flex-start;
+    }
+
+    .ranking-card {
+        padding: 25px;
+        border-width: 3px;
+    }
+
+    .ranking-item {
+        grid-template-columns: 60px minmax(0, 1fr) 110px;
+        padding: 12px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .ranking-container {
+        min-height: 100dvh;
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .ranking-card {
+        width: 100%;
+        padding: 18px 12px;
+        border-radius: 16px;
+        border-width: 2px;
+    }
+
+    .ranking-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .ranking-item {
+        grid-template-columns: 40px minmax(0, 1fr) 75px;
+        gap: 6px;
+        padding: 12px 8px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 360px) {
+
+    .ranking-card {
+        padding: 15px 8px;
+    }
+
+    .ranking-title {
+        font-size: 21px;
+    }
+
+    .ranking-item {
+        grid-template-columns: 32px minmax(0, 1fr) 65px;
+        gap: 4px;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+}

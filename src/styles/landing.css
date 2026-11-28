@@ -54,3 +54,111 @@
     cursor: pointer;
     display: inline;
 }
+
+
+/* ============================= */
+/* DISEÑO RESPONSIVE - LANDING   */
+/* ============================= */
+
+.landing-container {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.landing-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .landing-card {
+        max-width: 650px;
+        padding: 30px;
+    }
+
+    .landing-title {
+        font-size: 3rem;
+    }
+
+    .landing-description {
+        font-size: 15px;
+    }
+
+    .landing-features {
+        gap: 12px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .landing-container {
+        min-height: 100dvh;
+        padding: 15px;
+    }
+
+    .landing-card {
+        width: 100%;
+        padding: 25px 18px;
+        border-radius: 12px;
+    }
+
+    .landing-title {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        margin-bottom: 15px;
+    }
+
+    .landing-subtitle {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .landing-description {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .landing-features {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .feature {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .landing-btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 15px;
+        font-size: 17px;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 360px) {
+
+    .landing-title {
+        font-size: 1.9rem;
+    }
+
+    .landing-card {
+        padding: 20px 14px;
+    }
+
+    .landing-subtitle {
+        font-size: 16px;
+    }
+
+    .landing-btn {
+        font-size: 15px;
+    }
+}

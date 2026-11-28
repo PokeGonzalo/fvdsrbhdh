@@ -127,3 +127,58 @@
 
     cursor: pointer;
 }
+
+/* ============================= */
+/* DISEÑO RESPONSIVE - HOME      */
+/* ============================= */
+
+.home-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 15px;
+}
+
+.category-list {
+    width: 100%;
+    max-width: 520px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.category-btn {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .home-container {
+        min-height: calc(100dvh - 70px);
+        padding: 25px 15px;
+        align-items: flex-start;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        gap: 15px;
+    }
+
+    .category-btn {
+        height: 90px;
+        font-size: 20px;
+    }
+
+    .category-modal {
+        width: calc(100% - 40px);
+        max-width: 400px;
+        box-sizing: border-box;
+        padding: 20px;
+    }
+
+    .modal-buttons {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

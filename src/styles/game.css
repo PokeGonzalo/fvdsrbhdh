@@ -277,3 +277,173 @@ body {
 
     margin-bottom: 20px;
 }
+
+
+/* ============================= */
+/* DISEÑO RESPONSIVE - GAME      */
+/* ============================= */
+
+.game-container {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 30px 15px;
+}
+
+.game-card {
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+/* Imágenes de las preguntas */
+.question-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+/* Evitar desbordamientos de texto */
+.question {
+    overflow-wrap: break-word;
+}
+
+.answer-btn {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .game-container {
+        padding: 20px 12px;
+    }
+
+    .game-card {
+        padding: 25px;
+        border-width: 3px;
+        border-radius: 20px;
+    }
+
+    .question {
+        font-size: 21px;
+        margin-bottom: 25px;
+    }
+
+    .answer-btn {
+        font-size: 17px;
+        padding: 15px;
+    }
+
+    .question-image {
+        max-height: 400px;
+    }
+
+    .end-title {
+        font-size: 32px;
+    }
+
+    .final-score {
+        font-size: 24px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    .game-container {
+        min-height: 100dvh;
+        padding: 15px 10px;
+        align-items: center;
+    }
+
+    .game-card {
+        width: 100%;
+        padding: 20px 14px;
+        border-width: 2px;
+        border-radius: 16px;
+    }
+
+    .score {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .category {
+        font-size: 17px;
+        margin-bottom: 15px;
+    }
+
+    .question {
+        font-size: 19px;
+        line-height: 1.4;
+        margin-bottom: 22px;
+    }
+
+    .answers {
+        gap: 12px;
+    }
+
+    .answer-btn {
+        font-size: 16px;
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .timer {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .text-feedback {
+        font-size: 17px;
+    }
+
+    .question-image {
+        max-height: 300px;
+        margin-bottom: 15px;
+    }
+
+    .end-title {
+        font-size: 27px;
+    }
+
+    .final-score {
+        font-size: 22px;
+    }
+
+    .feedback-box {
+        width: calc(100% - 50px);
+        max-width: 350px;
+        box-sizing: border-box;
+        padding: 25px 15px;
+        border-radius: 15px;
+        font-size: 25px;
+        text-align: center;
+    }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 360px) {
+
+    .game-card {
+        padding: 15px 10px;
+    }
+
+    .question {
+        font-size: 17px;
+    }
+
+    .answer-btn {
+        font-size: 14px;
+        padding: 12px 8px;
+    }
+
+    .feedback-box {
+        font-size: 21px;
+    }
+}
