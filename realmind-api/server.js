@@ -26,7 +26,6 @@ app.use(cors({
 }));
 
 app.use(express.json());
-app.use(express.json())
 
 const authRoutes =
     require("./routes/authRoutes")
@@ -74,6 +73,8 @@ const avatarRoutes =
 const path =
     require("path")
 
+const adminRoutes = require("./routes/adminRoutes");
+
 
 app.use("/api/auth", authRoutes)
 
@@ -99,6 +100,8 @@ app.use("/api",userRoutes)
 
 app.use("/api/avatars", avatarRoutes)
 
+app.use("/api/admin", adminRoutes);
+
 app.use(
     "/images",
     express.static(
@@ -119,18 +122,3 @@ app.listen(PORT, "0.0.0.0", () => {
     console.log(`Servidor corriendo en puerto ${PORT}`)
 })
 
-const db = require("./config/db")
-
-app.get("/usuarios", (req, res) => {
-
-    const query = "SELECT * FROM usuario"
-
-    db.query(query, (err, result) => {
-
-        if (err) {
-            return res.status(500).json(err)
-        }
-
-        res.json(result)
-    })
-})

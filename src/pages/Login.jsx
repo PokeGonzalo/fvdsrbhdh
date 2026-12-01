@@ -43,7 +43,7 @@ function Login() {
                 JSON.stringify(data.user)
             )
 
-            navigate("/home")
+            navigate(data.user.idRol === 1 ? "/admin" : "/home");
 
         } else {
 

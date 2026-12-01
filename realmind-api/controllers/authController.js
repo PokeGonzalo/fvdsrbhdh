@@ -109,19 +109,33 @@ const login = (req, res) => {
             }
 
             const token = jwt.sign(
-                {
-                    id: user.idUsuario,
-                    email: user.email
-                },
-                process.env.JWT_SECRET || "REALMIND_SECRET",
-                { expiresIn: "24h" }
-            );
+    {
+        id: user.idUsuario,
+        email: user.email
+    },
+    process.env.JWT_SECRET || "REALMIND_SECRET",
+    { expiresIn: "24h" }
+);
 
-            return res.json({
-                message: "Login exitoso",
-                token,
-                user
-            });
+// Excluir información sensible
+const safeUser = {
+    idUsuario: user.idUsuario,
+    nombre: user.nombre,
+    email: user.email,
+    idRol: user.idRol,
+    idPlan: user.idPlan,
+    fechaRegistro: user.fechaRegistro,
+    fotoPerfil: user.fotoPerfil,
+    idApodo: user.idApodo,
+    apodoActivo: user.apodoActivo,
+    monedas: user.monedas
+};
+
+return res.json({
+    message: "Login exitoso",
+    token,
+    user: safeUser
+});
         } catch (error) {
             console.error("Error procesando login:", error);
             return res.status(500).json({
