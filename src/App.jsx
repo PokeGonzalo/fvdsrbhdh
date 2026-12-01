@@ -22,6 +22,7 @@ import UserProfile from './pages/UserProfile'
 import DemoGame from "./pages/DemoGame"
 import DemoFinish from './pages/DemoFinish'
 import AvatarEditor from "./pages/AvatarEditor"
+import Admin from './pages/Admin'
 
 function App() {
 
@@ -116,6 +117,10 @@ function App() {
 <Route
     path="/user/:idUsuario"
     element={<UserProfile />}
+/>
+<Route
+  path="/admin"
+  element={<Admin />}
 />
       </Routes>
 

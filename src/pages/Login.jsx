@@ -29,6 +29,8 @@ function Login() {
         const data =
             await loginUser(formData)
 
+            console.log("Datos del usuario:", data.user)
+
         if (data.token) {
 
             localStorage.setItem(
