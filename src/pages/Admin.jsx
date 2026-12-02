@@ -147,7 +147,6 @@ function Admin() {
                         <table className="admin-table">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
                                     <th>Nombre</th>
                                     <th>Email</th>
                                     <th>Fecha de registro</th>
@@ -161,7 +160,6 @@ function Admin() {
                             <tbody>
                                 {usuarios.map((usuario) => (
                                     <tr key={usuario.idUsuario}>
-                                        <td>{usuario.idUsuario}</td>
                                         <td>{usuario.nombre}</td>
                                         <td>{usuario.email}</td>
                                         <td>{formatearFecha(usuario.fechaRegistro)}</td>
