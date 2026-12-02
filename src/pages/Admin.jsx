@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./admin.css";
+import "../styles/admin.css";
 
 const API_URL = "https://realmind-api.onrender.com/api/admin";
 
