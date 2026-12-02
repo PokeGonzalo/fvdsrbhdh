@@ -29,7 +29,7 @@ function Footer() {
                         X (Twitter)
                     </a>
 
-                    <a href="mailto:realmindoficial123@gmail.com">
+                    <a href="realmindoficial123@gmail.com">
                         Gmail
                     </a>
                 </div>
