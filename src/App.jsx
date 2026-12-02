@@ -23,6 +23,7 @@ import DemoGame from "./pages/DemoGame"
 import DemoFinish from './pages/DemoFinish'
 import AvatarEditor from "./pages/AvatarEditor"
 import Admin from './pages/Admin'
+import Footer from "./components/Footer";
 
 function App() {
 
@@ -122,7 +123,9 @@ function App() {
   path="/admin"
   element={<Admin />}
 />
+
       </Routes>
+      <Footer />
 
     </BrowserRouter>
   )
