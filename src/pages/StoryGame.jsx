@@ -10,6 +10,7 @@ import {
 
 import Navbar from "../components/Navbar"
 
+
 function StoryGame() {
 
     const {

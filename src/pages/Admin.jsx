@@ -12,6 +12,12 @@ function Admin() {
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
+    const cerrarSesion = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/");
+    };
+
     const obtenerUsuarios = async () => {
         const token = localStorage.getItem("token");
 
@@ -117,9 +123,9 @@ function Admin() {
 
                 <button
                     className="admin-home-button"
-                    onClick={() => navigate("/home")}
+                    onClick={cerrarSesion}
                 >
-                    Volver al inicio
+                    Cerrar sesión
                 </button>
             </header>
 
