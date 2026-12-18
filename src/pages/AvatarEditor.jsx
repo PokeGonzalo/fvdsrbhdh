@@ -11,13 +11,6 @@ import "../styles/avatarEditor.css"
 
 import UserAvatar from "../components/Avatar"
 
-const user =
-    JSON.parse(
-        localStorage.getItem("user")
-    )
-
-
-
 const hairstyles = [
 
     "ShortHairShortFlat",
@@ -41,6 +34,8 @@ const hairstyleNames = [
 ]
 
 function AvatarEditor() {
+
+    const user = JSON.parse(localStorage.getItem("user") || "null");
 
     const [hairIndex, setHairIndex] =
     useState(0)
@@ -316,155 +311,85 @@ const accessoryNames = [
 
     const navigate = useNavigate()
 
-    useEffect(() => {
-
+    
+useEffect(() => {
     if (!user) {
-        return
+        navigate("/");
+        return;
     }
 
-    fetch(`https://realmind-api.onrender.com/api/avatars/${user.idUsuario}`)
-    .then(async res => {
-        if (!res.ok) {
-            throw new Error(`Error al cargar avatar: ${res.status}`)
+    let cancelado = false;
+
+    const cargarAvatar = async () => {
+        try {
+            const response = await fetch(
+                `https://realmind-api.onrender.com/api/avatars/${user.idUsuario}?t=${Date.now()}`,
+                {
+                    cache: "no-store"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("No se pudo cargar el avatar.");
+            }
+
+            const data = await response.json();
+
+            if (cancelado) return;
+
+            if (!data || !data.peinado) {
+                setAvatarExists(false);
+
+                setHairIndex(0);
+                setHairColorIndex(0);
+                setSkinColorIndex(0);
+                setEyeIndex(0);
+                setEyebrowIndex(0);
+                setMouthIndex(0);
+                setClotheIndex(0);
+                setClotheColorIndex(0);
+                setAccessoryIndex(0);
+
+                return;
+            }
+
+            setAvatarExists(true);
+
+            const hair = hairstyles.indexOf(data.peinado);
+            const hairColor = hairColors.indexOf(data.colorPelo);
+            const skin = skinColors.indexOf(data.colorPiel);
+            const eyes = eyeTypes.indexOf(data.ojos);
+            const eyebrows = eyebrowTypes.indexOf(data.cejas);
+            const mouth = mouthTypes.indexOf(data.boca);
+            const clothes = clotheTypes.indexOf(data.ropa);
+            const clothesColor = clotheColors.indexOf(data.colorRopa);
+            const accessory = accessoryTypes.indexOf(data.accesorio);
+
+            setHairIndex(hair >= 0 ? hair : 0);
+            setHairColorIndex(hairColor >= 0 ? hairColor : 0);
+            setSkinColorIndex(skin >= 0 ? skin : 0);
+            setEyeIndex(eyes >= 0 ? eyes : 0);
+            setEyebrowIndex(eyebrows >= 0 ? eyebrows : 0);
+            setMouthIndex(mouth >= 0 ? mouth : 0);
+            setClotheIndex(clothes >= 0 ? clothes : 0);
+            setClotheColorIndex(clothesColor >= 0 ? clothesColor : 0);
+            setAccessoryIndex(accessory >= 0 ? accessory : 0);
+
+        } catch (error) {
+            if (!cancelado) {
+                console.error("Error al cargar avatar:", error);
+            }
         }
+    };
 
-        return res.json()
-    })
-    .then(data => {
-        console.log("AVATAR GUARDADO:", data)
+    cargarAvatar();
 
-        if (!data || !data.peinado) {
-            setAvatarExists(false)
-            return
-        }
+    return () => {
+        cancelado = true;
+    };
 
-        setAvatarExists(true)
+}, [navigate, user?.idUsuario]);
 
-
-            // PELO
-            const savedHairIndex =
-                hairstyles.indexOf(data.peinado)
-
-            if (savedHairIndex !== -1) {
-
-                setHairIndex(savedHairIndex)
-
-            }
-
-
-            // COLOR DE PELO
-            const savedHairColorIndex =
-                hairColors.indexOf(data.colorPelo)
-
-            if (savedHairColorIndex !== -1) {
-
-                setHairColorIndex(
-                    savedHairColorIndex
-                )
-
-            }
-
-
-            // COLOR DE PIEL
-            const savedSkinColorIndex =
-                skinColors.indexOf(data.colorPiel)
-
-            if (savedSkinColorIndex !== -1) {
-
-                setSkinColorIndex(
-                    savedSkinColorIndex
-                )
-
-            }
-
-
-            // OJOS
-            const savedEyeIndex =
-                eyeTypes.indexOf(data.ojos)
-
-            if (savedEyeIndex !== -1) {
-
-                setEyeIndex(
-                    savedEyeIndex
-                )
-
-            }
-
-
-            // CEJAS
-            const savedEyebrowIndex =
-                eyebrowTypes.indexOf(data.cejas)
-
-            if (savedEyebrowIndex !== -1) {
-
-                setEyebrowIndex(
-                    savedEyebrowIndex
-                )
-
-            }
-
-
-            // BOCA
-            const savedMouthIndex =
-                mouthTypes.indexOf(data.boca)
-
-            if (savedMouthIndex !== -1) {
-
-                setMouthIndex(
-                    savedMouthIndex
-                )
-
-            }
-
-
-            // ROPA
-            const savedClotheIndex =
-                clotheTypes.indexOf(data.ropa)
-
-            if (savedClotheIndex !== -1) {
-
-                setClotheIndex(
-                    savedClotheIndex
-                )
-
-            }
-
-
-            // COLOR DE ROPA
-            const savedClotheColorIndex =
-                clotheColors.indexOf(
-                    data.colorRopa
-                )
-
-            if (savedClotheColorIndex !== -1) {
-
-                setClotheColorIndex(
-                    savedClotheColorIndex
-                )
-
-            }
-
-
-            // ACCESORIO
-            const savedAccessoryIndex =
-                accessoryTypes.indexOf(
-                    data.accesorio
-                )
-
-            if (savedAccessoryIndex !== -1) {
-
-                setAccessoryIndex(
-                    savedAccessoryIndex
-                )
-
-            }
-
-        })
-    .catch(error => {
-        console.error("Error al cargar avatar:", error)
-    })
-
-}, [])
 
 const saveAvatar = async () => {
 
