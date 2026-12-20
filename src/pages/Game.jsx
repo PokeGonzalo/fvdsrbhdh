@@ -63,6 +63,20 @@ const [infiniteLives, setInfiniteLives] =
             localStorage.getItem("user")
         )
 
+    console.log("RENDER GAME:", {
+    score,
+    timeLeft,
+    currentQuestion
+})
+
+useEffect(() => {
+    console.log("CAMBIO DE PUNTAJE:", score)
+}, [score])
+
+useEffect(() => {
+    console.log("CAMBIO DE TIEMPO:", timeLeft)
+}, [timeLeft])
+
     // ======================
     // INICIAR PARTIDA
     // ======================
