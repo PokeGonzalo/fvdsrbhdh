@@ -34,30 +34,49 @@ function Profile() {
 
     const activateItem = async (idItem) => {
 
-    const response = await fetch(
-        "https://realmind-api.onrender.com/api/store/activate",
-        {
-            method: "PUT",
+    try {
 
-            headers: {
-                "Content-Type":
-                    "application/json"
-            },
+        const response = await fetch(
+            "https://realmind-api.onrender.com/api/store/activate",
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    idUsuario: user.idUsuario,
+                    idItem
+                })
+            }
+        )
 
-            body: JSON.stringify({
+        const data = await response.json()
 
-                idUsuario:
-                    user.idUsuario,
-
-                idItem
-            })
+        if (!response.ok) {
+            alert(data.message || "No se pudo activar el booster")
+            return
         }
-    )
 
-    const data =
-        await response.json()
+        alert(data.message)
 
-    alert(data.message)
+        // Volver a consultar el inventario actualizado
+        const inventoryResponse = await fetch(
+            `https://realmind-api.onrender.com/api/store/inventory/${user.idUsuario}`
+        )
+
+        if (!inventoryResponse.ok) {
+            throw new Error("No se pudo actualizar el inventario")
+        }
+
+        const updatedInventory = await inventoryResponse.json()
+        setInventory(updatedInventory)
+
+    } catch (error) {
+
+        console.error("Error al activar booster:", error)
+        alert("Ocurrió un error al activar el booster")
+
+    }
 }
 const equipNickname = async (apodo) => {
 

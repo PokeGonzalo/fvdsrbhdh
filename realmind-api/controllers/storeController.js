@@ -280,142 +280,152 @@ const buyItem = (req, res) => {
 }
 
 const activateBooster = (req, res) => {
+    const { idUsuario, idItem } = req.body;
 
-    const {
-        idUsuario,
-        idItem
-    } = req.body
-
+    // 1. Verificar si ya tiene un booster activo
     const checkActiveQuery = `
         SELECT *
         FROM usuarioboosteractivo
         WHERE idUsuario = ?
         AND activo = 1
         AND fechaExpiracion > NOW()
-    `
+    `;
 
-    db.query(
-        checkActiveQuery,
-        [idUsuario],
-        (err, activeResult) => {
+    db.query(checkActiveQuery, [idUsuario], (err, activeResult) => {
+        if (err) {
+            return res.status(500).json(err);
+        }
 
-            if (err)
-                return res.status(500).json(err)
+        if (activeResult.length > 0) {
+            return res.status(400).json({
+                message: "Ya tienes un booster activo"
+            });
+        }
 
-            if (activeResult.length > 0) {
+        // 2. Obtener el multiplicador del item
+        const getItemQuery = `
+            SELECT valorItem
+            FROM itemtienda
+            WHERE idItem = ?
+            AND tipoItem = 'BOOSTER'
+        `;
 
-                return res.json({
-                    message:
-                        "Ya tienes un booster activo"
-                })
+        db.query(getItemQuery, [idItem], (err, itemResult) => {
+            if (err) {
+                return res.status(500).json(err);
             }
 
-            const getItemQuery = `
-                SELECT valorItem
-                FROM itemtienda
-                WHERE idItem = ?
-            `
+            if (itemResult.length === 0) {
+                return res.status(404).json({
+                    message: "Booster no encontrado"
+                });
+            }
+
+            const multiplicador = itemResult[0].valorItem;
+
+            // 3. Verificar que tenga unidades disponibles
+            const checkInventoryQuery = `
+                SELECT cantidad
+                FROM usuarioitem
+                WHERE idUsuario = ?
+                AND idItem = ?
+            `;
 
             db.query(
-                getItemQuery,
-                [idItem],
-                (err, itemResult) => {
+                checkInventoryQuery,
+                [idUsuario, idItem],
+                (err, inventoryResult) => {
+                    if (err) {
+                        return res.status(500).json(err);
+                    }
 
-                    if (err)
-                        return res.status(500).json(err)
+                    if (
+                        inventoryResult.length === 0 ||
+                        inventoryResult[0].cantidad <= 0
+                    ) {
+                        return res.status(400).json({
+                            message: "No tienes unidades disponibles"
+                        });
+                    }
 
-                    const multiplicador =
-                        itemResult[0].valorItem
-
-                    const checkInventoryQuery = `
-                        SELECT cantidad
-                        FROM usuarioitem
+                    // 4. Descontar una unidad del inventario
+                    const discountQuery = `
+                        UPDATE usuarioitem
+                        SET cantidad = cantidad - 1
                         WHERE idUsuario = ?
                         AND idItem = ?
-                    `
+                        AND cantidad > 0
+                    `;
 
                     db.query(
-    checkInventoryQuery,
-    [idUsuario, idItem],
-    (err, inventoryResult) => {
+                        discountQuery,
+                        [idUsuario, idItem],
+                        (err, discountResult) => {
+                            if (err) {
+                                return res.status(500).json(err);
+                            }
 
-        if (err)
-            return res.status(500).json(err)
+                            if (discountResult.affectedRows === 0) {
+                                return res.status(400).json({
+                                    message: "No tienes unidades disponibles"
+                                });
+                            }
 
-        if (
-            inventoryResult.length === 0 ||
-            inventoryResult[0].cantidad <= 0
-        ) {
+                            // 5. Registrar el booster activo
+                            const insertQuery = `
+                                INSERT INTO usuarioboosteractivo
+                                (
+                                    idUsuario,
+                                    idItem,
+                                    multiplicador,
+                                    activo,
+                                    fechaExpiracion
+                                )
+                                VALUES (
+                                    ?,
+                                    ?,
+                                    ?,
+                                    1,
+                                    DATE_ADD(NOW(), INTERVAL 5 MINUTE)
+                                )
+                            `;
 
-            return res.json({
-                message:
-                    "No tienes unidades disponibles"
-            })
-        }
+                            db.query(
+                                insertQuery,
+                                [
+                                    idUsuario,
+                                    idItem,
+                                    multiplicador
+                                ],
+                                (err) => {
+                                    if (err) {
+                                        // Devolver la unidad si falla el registro
+                                        db.query(
+                                            `
+                                            UPDATE usuarioitem
+                                            SET cantidad = cantidad + 1
+                                            WHERE idUsuario = ?
+                                            AND idItem = ?
+                                            `,
+                                            [idUsuario, idItem]
+                                        );
 
-                    // continuar activación
+                                        return res.status(500).json(err);
+                                    }
+
+                                    return res.json({
+                                        message: "Booster activado durante 5 minutos",
+                                        multiplicador
+                                    });
+                                }
+                            );
+                        }
+                    );
                 }
-            )
-
-                    const insertQuery = `
-            INSERT INTO usuarioboosteractivo
-            (
-                idUsuario,
-                idItem,
-                multiplicador,
-                activo,
-                fechaExpiracion
-            )
-            VALUES
-            (
-                ?,
-                ?,
-                ?,
-                1,
-                DATE_ADD(NOW(), INTERVAL 5 MINUTE)
-            )
-        `
-
-                   db.query(
-            insertQuery,
-            [
-                idUsuario,
-                idItem,
-                multiplicador
-            ],
-            (err) => {
-
-                if (err)
-                    return res.status(500).json(err)
-
-                const discountQuery = `
-                    UPDATE usuarioitem
-                    SET cantidad = cantidad - 1
-                    WHERE idUsuario = ?
-                    AND idItem = ?
-                `
-
-                db.query(
-                    discountQuery,
-                    [idUsuario, idItem],
-                    (err) => {
-
-                        if (err)
-                            return res.status(500).json(err)
-
-                        res.json({
-                            message:
-                                "Booster activado durante 5 minutos"
-                        })
-                    }
-                )
-            }
-        )
-    }
-)
-        }
-    )
-}
+            );
+        });
+    });
+};
 
 const getInventory = (req, res) => {
 

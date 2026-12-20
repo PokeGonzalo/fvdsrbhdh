@@ -23,10 +23,11 @@ function Navbar() {
 
     const logout = () => {
 
-        localStorage.removeItem("user")
+    localStorage.removeItem("user")
+    localStorage.removeItem("token")
 
-        navigate("/")
-    }
+    navigate("/")
+}
 
     useEffect(() => {
 
