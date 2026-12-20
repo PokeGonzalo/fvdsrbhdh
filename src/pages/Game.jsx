@@ -601,26 +601,16 @@ if (user.idPlan === 3) {
 
             <div className="game-card">
 
-                <div className="timer">
-
-    {
-        Math.floor(timeLeft / 60)
-    }
-
-    :
-
-    {
-        String(
-            timeLeft % 60
-        ).padStart(2, "0")
-    }
-
-</div>
-
-                <div className="score">
-  Puntaje: {score}
-  <br />
-  Prueba de estado: {String(score)}
+                <div style={{
+    background: "red",
+    color: "white",
+    fontSize: "30px",
+    padding: "15px",
+    margin: "15px"
+}}>
+    PUNTAJE DE PRUEBA: {score}
+    <br />
+    TIEMPO DE PRUEBA: {timeLeft}
 </div>
 
 
