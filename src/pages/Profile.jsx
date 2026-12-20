@@ -61,32 +61,46 @@ function Profile() {
 }
 const equipNickname = async (apodo) => {
 
-    const response = await fetch(
-        "https://realmind-api.onrender.com/api/profile/apodo",
-        {
-            method: "PUT",
+    try {
 
-            headers: {
-                "Content-Type":
-                    "application/json"
-            },
+        const response = await fetch(
+            "https://realmind-api.onrender.com/api/profile/apodo",
+            {
+                method: "PUT",
 
-            body: JSON.stringify({
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-                idUsuario:
-                    user.idUsuario,
+                body: JSON.stringify({
+                    idUsuario: user.idUsuario,
+                    apodo
+                })
+            }
+        )
 
-                apodo
-            })
+        const data = await response.json()
+
+        if (!response.ok) {
+            alert(data.message || "No se pudo cambiar el apodo")
+            return
         }
-    )
 
-    const data =
-        await response.json()
+        // Actualizar el apodo sin recargar la página
+        setProfile(prev => ({
+            ...prev,
+            apodoActivo: apodo
+        }))
 
-    alert(data.message)
+        alert(data.message || "Apodo actualizado correctamente")
 
-    window.location.reload()
+    } catch (error) {
+
+        console.error("Error al cambiar apodo:", error)
+
+        alert("Error al comunicarse con el servidor")
+
+    }
 }
 
 const uploadPhoto = async () => {
