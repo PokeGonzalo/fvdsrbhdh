@@ -134,8 +134,8 @@ useEffect(() => {
 
             {booster && (
     <div className="booster-info">
-        x{booster.multiplicador} ({timeLeft})
-    </div>
+    {booster ? `x${booster.multiplicador} (${timeLeft})` : ""}
+</div>
 )}
 
             <button
