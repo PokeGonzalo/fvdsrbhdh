@@ -79,53 +79,44 @@
 }
 
 .avatar-option-controls {
-
-    display: flex;
-
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
     align-items: center;
-
-    justify-content: center;
-
-    gap: 20px;
-
-    margin-top: 15px;
-
+    justify-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 25px;
 }
 
 .avatar-option-controls button {
-
     width: 40px;
-
     height: 40px;
-
+    min-width: 40px;
     border: none;
-
     border-radius: 8px;
-
     cursor: pointer;
-
     font-size: 20px;
-
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .avatar-option-controls span {
-
-    min-width: 60px;
-
+    width: 100%;
+    min-width: 0;
+    text-align: center;
     font-weight: bold;
-
+    line-height: 1.3;
+    overflow-wrap: break-word;
 }
 
 .avatar-tabs {
-
     display: flex;
-
+    flex-wrap: wrap;
     gap: 8px;
-
-    margin-bottom: 25px;
-
+    margin-bottom: 35px;
+    padding-bottom: 10px;
     border-bottom: 1px solid #ccc;
-
 }
 
 .avatar-tabs button {
@@ -377,4 +368,8 @@
     .save-avatar-btn {
         max-width: 100%;
     }
+}
+
+.avatar-options .avatar-option-controls + .avatar-option-controls {
+    margin-top: 25px;
 }
