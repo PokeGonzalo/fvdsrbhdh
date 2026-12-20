@@ -606,7 +606,7 @@ if (user.idPlan === 3) {
                 <div className="score">
                     Puntaje:
                     {" "}
-                    {score}
+                    {newScore}
                 </div>
 
 
