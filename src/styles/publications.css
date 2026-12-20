@@ -710,3 +710,32 @@
         right: 12px;
     }
 }
+/* ============================= */
+/* ALINEACIÓN DE USUARIOS */
+/* ============================= */
+
+.user-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+.user-card > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-card strong,
+.user-card p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.user-card button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    max-width: none;
+}
