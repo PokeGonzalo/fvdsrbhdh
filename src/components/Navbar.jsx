@@ -132,21 +132,11 @@ useEffect(() => {
 
             </div>
 
-            {
-    booster && (
-
-        <div className="booster-info">
-
-             x{booster.multiplicador}
-
-            {" "}
-
-            ({timeLeft})
-
-        </div>
-
-    )
-}
+            {booster && (
+    <div className="booster-info">
+        x{booster.multiplicador} ({timeLeft})
+    </div>
+)}
 
             <button
                 className="logout-btn-navbar"
