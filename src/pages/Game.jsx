@@ -316,6 +316,10 @@ if (user.idPlan === 3) {
 
     newScore += 10 * multiplier
 
+    console.log("PUNTAJE ANTERIOR:", score)
+    console.log("PUNTOS SUMADOS:", 10 * multiplier)
+    console.log("NUEVO PUNTAJE:", newScore)
+
     setScore(newScore)
 
 } else {
@@ -407,6 +411,8 @@ if (user.idPlan === 3) {
             .toLowerCase()
 
     let newScore = score
+
+    console.log("PUNTAJE ACTUALIZADO:", newScore)
 
     if (correct) {
 
