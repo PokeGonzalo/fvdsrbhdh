@@ -604,10 +604,10 @@ if (user.idPlan === 3) {
 </div>
 
                 <div className="score">
-                    Puntaje:
-                    {" "}
-                    {score}
-                </div>
+  Puntaje: {score}
+  <br />
+  Prueba de estado: {String(score)}
+</div>
 
 
 <div className="lives">
